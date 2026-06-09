@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Birthday Theme 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    background:#0f0f0f;
+
+    background:linear-gradient(
+        135deg,
+        #050505,
+        #111827,
+        #1e293b,
+        #0f172a
+    );
+
+    min-height:100vh;
+    overflow-x:hidden;
+    color:white;
+}
+
+/* INTRO */
+.intro{
+
+    height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:20px;
+
+    background:rgba(255,255,255,0.05);
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+.intro h1{
+
+    font-size:65px;
+
+    color:#60a5fa;
+
+    text-shadow:0 0 20px rgba(96,165,250,0.5);
+
+    margin-bottom:15px;
+}
+
+.intro p{
+
+    color:#d1d5db;
+
+    font-size:18px;
+}
+
+/* BUTTON */
+.btn{
+
+    margin-top:30px;
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    box-shadow:0 0 20px rgba(37,99,235,0.4);
+}
+
+.btn:hover{
+
+    background:#3b82f6;
+
+    transform:scale(1.07);
+}
+
+/* MAIN */
+.main{
+
+    display:none;
+
+    padding:50px 20px;
+}
+
+/* COUNTDOWN */
+.countdown{
+
+    text-align:center;
+
+    font-size:45px;
+
+    margin-bottom:40px;
+
+    color:#93c5fd;
+
+    text-shadow:0 0 15px rgba(147,197,253,0.4);
+}
+
+/* SLIDER */
+.slider{
+
+    width:340px;
+
+    height:450px;
+
+    margin:auto;
+
+    overflow:hidden;
+
+    border-radius:25px;
+
+    border:2px solid rgba(255,255,255,0.08);
+
+    background:rgba(255,255,255,0.05);
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+.slides{
+
+    display:flex;
+
+    animation:slide 16s infinite;
+}
+
+.slides img{
+
+    width:340px;
+
+    height:450px;
+
+    object-fit:cover;
+
+    flex-shrink:0;
+
+    filter:brightness(0.95) contrast(1.05);
+}
+
+@keyframes slide{
+
+    0%{transform:translateX(0);}
+    20%{transform:translateX(0);}
+
+    25%{transform:translateX(-340px);}
+    45%{transform:translateX(-340px);}
+
+    50%{transform:translateX(-680px);}
+    70%{transform:translateX(-680px);}
+
+    75%{transform:translateX(-1020px);}
+    95%{transform:translateX(-1020px);}
+
+    100%{transform:translateX(0);}
+}
+
+/* MESSAGE */
+.message{
+
+    max-width:750px;
+
+    margin:50px auto;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    line-height:1.9;
+
+    text-align:center;
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+
+    color:#d1d5db;
+}
+
+.message h2{
+
+    margin-bottom:20px;
+
+    color:#60a5fa;
+}
+
+/* FINAL */
+.final{
+
+    text-align:center;
+
+    margin-top:70px;
+
+    padding-bottom:100px;
+}
+
+.final h2{
+
+    font-size:50px;
+
+    margin-bottom:20px;
+
+    color:#60a5fa;
+
+    text-shadow:0 0 20px rgba(96,165,250,0.5);
+}
+
+.final p{
+
+    font-size:20px;
+
+    color:#d1d5db;
+}
+
+/* PARTICLES */
+.star{
+
+    position:fixed;
+
+    color:#60a5fa;
+
+    animation:fall linear infinite;
+
+    opacity:0.8;
+}
+
+@keyframes fall{
+
+    from{
+        transform:translateY(-10vh);
+    }
+
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<!-- SUARA -->
+<audio id="voiceAudio">
+    <source src="suara.mp3" type="audio/mp3">
+</audio>
+
+<!-- INTRO -->
+<section class="intro">
+
+    <h1>HAPPY MENSIVERSARY💙</h1>
+
+    <p>
+        ada sesuatu spesial buat kamu 🔥
+    </p>
+
+    <button class="btn" onclick="openMain()">
+        OPEN 🚀
+    </button>
+
+</section>
+
+<!-- MAIN -->
+<section class="main" id="mainContent">
+
+    <!-- COUNTDOWN -->
+    <div class="countdown" id="countdown"></div>
+
+    <!-- FOTO -->
+    <div class="slider">
+
+        <div class="slides">
+
+            <img src="6132025912489348862.jpg">
+            <img src="6132025912489348863.jpg">
+            <img src="6132025912489348864.jpg">
+            <img src="6132025912489349173.jpg">
+
+        </div>
+
+    </div>
+
+    <!-- MESSAGE -->
+    <div class="message">
+
+        <h2>💙 Message For You</h2>
+
+        Happy Mensiversary 1 Month sayangku Jonathan 💖
+
+        ga kerasa yaa kita udah jalan sejauh ini selama 1 bulan 🥺
+        makasih udah hadir dan jadi bagian paling indah di hidup aku sekarang.<br></divbr>
+
+        makasih karena selalu sabar ngadepin aku, selalu ada buat aku, selalu bikin hari-hari aku jadi lebih bahagia 💕
+        jujur sejak ada kamu, semuanya terasa lebih spesial.
+
+        aku harap ini bukan cuma 1 bulan, tapi bisa jadi banyak bulan bahkan tahun berikutnya bareng-bareng 💍
+        semoga kita selalu kuat, selalu saling sayang, dan selalu punya alasan buat bertahan satu sama lain.
+
+        once again, happy 1st mensiversary bubuu Jonathan 💖    
+        i love you more than words can explain 🥺💕
+
+
+    </div>
+
+    <!-- FINAL -->
+    <div class="final">
+
+        <h2>Stay Awesome Bro 😎</h2>
+
+        <p>
+            happy mensiversary yang ke 1 bulan babe 💙
+        </p>
+
+        <button class="btn" onclick="broAlert()">
+            Click here 
+        </button>
+
+    </div>
+
+</section>
+
+<script>
+
+// OPEN MAIN
+function openMain(){
+
+    document.querySelector(".intro").style.display="none";
+
+    document.getElementById("mainContent").style.display="block";
+
+    document.getElementById("voiceAudio").play();
+}
+
+// PARTICLES
+function createStar(){
+
+    const star = document.createElement("div");
+
+    star.classList.add("star");
+
+    star.innerHTML = "✦";
+
+    star.style.left = Math.random()*100+"vw";
+
+    star.style.fontSize = Math.random()*20+10+"px";
+
+    star.style.animationDuration = Math.random()*5+5+"s";
+
+    document.body.appendChild(star);
+
+    setTimeout(()=>{
+        star.remove();
+    },10000);
+}
+
+setInterval(createStar,300);
+
+// COUNTDOWN
+const targetDate = new Date("2027-01-01 00:00:00").getTime();
+
+setInterval(function(){
+
+    const now = new Date().getTime();
+
+    const distance = targetDate - now;
+
+    const days = Math.floor(distance / (1000*60*60*24));
+
+    const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+
+    const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+
+    const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+    days+"d "+hours+"h "+minutes+"m "+seconds+"s";
+
+},1000);
+
+// BUTTON
+function broAlert(){
+
+    alert("HAPPY MANSIVE 💙🔥");
+}
+
+</script>
+
+</body>
+</html>
